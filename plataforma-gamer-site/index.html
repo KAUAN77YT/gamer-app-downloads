@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b18">
+  <meta name="description" content="Conheça a Plataforma Gamer: uma plataforma indie de comunicação para jogadores, em desenvolvimento contínuo.">
+  <title>Plataforma Gamer — Sua comunidade, seu jogo</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090b18;
+      --panel: rgba(20, 24, 48, .78);
+      --panel-solid: #141832;
+      --text: #f5f6ff;
+      --muted: #a8aecb;
+      --purple: #9465ff;
+      --blue: #42a5ff;
+      --line: rgba(176, 185, 255, .14);
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(ellipse at 15% 8%, rgba(116, 65, 255, .21), transparent 34rem),
+        radial-gradient(ellipse at 88% 24%, rgba(36, 143, 255, .16), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+    .topbar { padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; letter-spacing: -.03em; }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px;
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      box-shadow: 0 8px 28px rgba(109, 96, 255, .3);
+    }
+    .brand-mark svg { width: 25px; height: 25px; }
+    .brand span:last-child { font-size: 1.02rem; }
+    .nav-links { display: flex; align-items: center; gap: 24px; color: var(--muted); font-size: .92rem; }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    .version { border: 1px solid rgba(148, 101, 255, .35); background: rgba(148, 101, 255, .1); color: #d9ccff; border-radius: 999px; padding: 7px 12px; font-size: .78rem; font-weight: 700; }
+    .hero { padding: 92px 0 76px; text-align: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #c8bcff; background: rgba(148, 101, 255, .1); border: 1px solid rgba(148, 101, 255, .22); border-radius: 999px; padding: 7px 13px; font-size: .82rem; font-weight: 700; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #71e4b2; box-shadow: 0 0 12px #71e4b2; }
+    h1 { max-width: 900px; margin: 23px auto 18px; font-size: clamp(2.6rem, 7vw, 5.35rem); line-height: 1.04; letter-spacing: -.065em; }
+    .gradient { background: linear-gradient(100deg, #bd9bff 12%, #7b9dff 56%, #68c5ff 95%); color: transparent; background-clip: text; -webkit-background-clip: text; }
+    .lead { max-width: 720px; margin: 0 auto; color: var(--muted); font-size: clamp(1rem, 2vw, 1.16rem); }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 13px; margin-top: 32px; }
+    .btn { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 21px; border-radius: 14px; border: 1px solid transparent; text-decoration: none; font-weight: 800; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; cursor: pointer; font: inherit; font-weight: 800; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: white; background: linear-gradient(110deg, #8657ee, #387fe8); box-shadow: 0 12px 32px rgba(89, 89, 238, .25); }
+    .btn-primary:hover { box-shadow: 0 15px 38px rgba(89, 89, 238, .38); }
+    .btn-secondary { color: var(--text); background: rgba(255,255,255,.045); border-color: var(--line); }
+    .btn-secondary:hover { border-color: rgba(134, 160, 255, .5); }
+    .btn svg { width: 18px; height: 18px; }
+    .hero-note { margin: 16px 0 0; color: #858eaf; font-size: .83rem; }
+    .preview { max-width: 850px; margin: 60px auto 0; padding: 12px; border-radius: 24px; border: 1px solid rgba(173, 181, 255, .18); background: linear-gradient(135deg, rgba(148,101,255,.13), rgba(66,165,255,.07)); box-shadow: 0 28px 90px rgba(0,0,0,.32); }
+    .preview-inner { min-height: 230px; display: grid; place-items: center; border-radius: 16px; overflow: hidden; background: linear-gradient(135deg, #171b39, #101a31 60%, #171331); position: relative; }
+    .preview-inner::before, .preview-inner::after { content: ""; position: absolute; border-radius: 50%; filter: blur(2px); opacity: .65; }
+    .preview-inner::before { width: 210px; height: 210px; background: rgba(129, 82, 255, .22); top: -110px; left: 8%; }
+    .preview-inner::after { width: 250px; height: 250px; background: rgba(54, 148, 255, .19); bottom: -160px; right: 7%; }
+    .preview-content { position: relative; z-index: 1; display: flex; align-items: center; gap: 20px; padding: 28px; }
+    .preview-icon { width: 70px; height: 70px; display: grid; place-items: center; border-radius: 22px; background: linear-gradient(135deg, var(--purple), var(--blue)); box-shadow: 0 12px 35px rgba(95, 98, 255, .3); }
+    .preview-icon svg { width: 40px; height: 40px; }
+    .preview-copy { text-align: left; }
+    .preview-copy strong { display: block; font-size: 1.22rem; }
+    .preview-copy span { color: var(--muted); font-size: .92rem; }
+    section { padding: 68px 0; }
+    .section-heading { text-align: center; max-width: 700px; margin: 0 auto 32px; }
+    .section-heading h2 { margin: 0 0 9px; font-size: clamp(1.8rem, 4vw, 2.55rem); letter-spacing: -.045em; }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card { padding: 23px; border: 1px solid var(--line); border-radius: 19px; background: var(--panel); }
+    .card-icon { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 13px; color: #d8ceff; background: rgba(148, 101, 255, .13); margin-bottom: 15px; }
+    .card-icon svg { width: 22px; height: 22px; }
+    .card h3 { margin: 0 0 6px; font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .about { display: grid; grid-template-columns: 1.05fr .95fr; gap: 26px; align-items: center; }
+    .about-copy h2 { margin: 0 0 12px; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.12; letter-spacing: -.045em; }
+    .about-copy p { color: var(--muted); margin: 0 0 12px; }
+    .indie-panel { padding: 26px; border-radius: 20px; border: 1px solid rgba(66,165,255,.2); background: linear-gradient(145deg, rgba(79,92,190,.15), rgba(36,151,205,.08)); }
+    .indie-panel strong { display: block; font-size: 1.12rem; margin-bottom: 8px; }
+    .indie-panel p { color: var(--muted); margin: 0; }
+    .platforms { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+    .platform { padding: 20px; border-radius: 17px; background: var(--panel); border: 1px solid var(--line); }
+    .platform .status { display: inline-block; margin-bottom: 10px; padding: 4px 9px; border-radius: 999px; font-size: .72rem; font-weight: 800; }
+    .available { color: #a5f1cf; background: rgba(66, 203, 143, .12); }
+    .soon { color: #c8d7ff; background: rgba(87, 139, 255, .13); }
+    .platform strong { display: block; font-size: 1rem; }
+    .platform p { color: var(--muted); margin: 4px 0 0; font-size: .88rem; }
+    .bottom-cta { text-align: center; padding: 38px 24px; border-radius: 24px; border: 1px solid rgba(148,101,255,.24); background: linear-gradient(120deg, rgba(111,72,210,.16), rgba(53,132,212,.12)); }
+    .bottom-cta h2 { margin: 0 0 8px; font-size: clamp(1.7rem, 4vw, 2.35rem); letter-spacing: -.04em; }
+    .bottom-cta p { margin: 0; color: var(--muted); }
+    .bottom-cta .actions { margin-top: 22px; }
+    footer { padding: 26px 0 36px; margin-top: 62px; border-top: 1px solid var(--line); color: #828aa8; font-size: .85rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    footer a { color: #b5bce0; text-decoration: none; }
+    footer a:hover { color: white; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 5; display: none; place-items: center; padding: 20px; background: rgba(3,5,15,.72); backdrop-filter: blur(8px); }
+    .modal-backdrop.open { display: grid; }
+    .modal { width: min(440px, 100%); padding: 26px; border-radius: 20px; border: 1px solid var(--line); background: #151a35; box-shadow: 0 25px 80px rgba(0,0,0,.5); }
+    .modal h3 { margin: 0 0 8px; font-size: 1.3rem; }
+    .modal p { color: var(--muted); margin: 0 0 20px; }
+    .modal .btn { width: 100%; }
+    @media (max-width: 700px) {
+      .wrap { width: min(var(--max), calc(100% - 30px)); }
+      .nav-links { gap: 12px; font-size: .82rem; }
+      .nav-links a:not(:last-child) { display: none; }
+      .hero { padding: 68px 0 54px; }
+      .preview { margin-top: 42px; }
+      .preview-content { flex-direction: column; text-align: center; }
+      .preview-copy { text-align: center; }
+      .grid, .about { grid-template-columns: 1fr; }
+      .platforms { grid-template-columns: 1fr; }
+      section { padding: 52px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#inicio" aria-label="Plataforma Gamer - início">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5v6a3.5 3.5 0 0 1-3.5 3.5H12l-4.5 4v-4.2A3.5 3.5 0 0 1 5 12.5v-6Z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 8.5h4M10.5 6.5v4M15.8 8.2h.1M17.4 10h.1" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <span>Plataforma Gamer</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#plataformas">Plataformas</a>
+        <span class="version">BETA 0.2.1</span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero wrap">
+      <div class="eyebrow"><span class="dot"></span> Projeto indie · Em desenvolvimento</div>
+      <h1>Sua comunidade.<br><span class="gradient">Seu jogo. Sua conexão.</span></h1>
+      <p class="lead">A Plataforma Gamer é um projeto independente criado para aproximar jogadores. Um espaço para conversar, formar comunidades e compartilhar momentos — com novidades sendo desenvolvidas continuamente.</p>
+      <div class="actions">
+        <button class="btn btn-primary" id="web-entry" type="button">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 14.5v-9ZM8 20h8M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Entrar no app pelo site
+        </button>
+        <a class="btn btn-secondary" href="https://github.com/KAUAN77YT/gamer-app-downloads/releases/download/v0.2.1-beta/Plataforma.Gamer.Setup.0.2.1.exe">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Baixar para Windows 10/11
+        </a>
+      </div>
+      <p class="hero-note">Windows 64 bits · Versão beta 0.2.1 · Linux e Android em breve</p>
+      <div class="preview" aria-label="Apresentação da Plataforma Gamer">
+        <div class="preview-inner">
+          <div class="preview-content">
+            <div class="preview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5v6a3.5 3.5 0 0 1-3.5 3.5H12l-4.5 4v-4.2A3.5 3.5 0 0 1 5 12.5v-6Z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.5 8.5h4M10.5 6.5v4M15.8 8.2h.1M17.4 10h.1" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <div class="preview-copy"><strong>Plataforma Gamer</strong><span>Conectando jogadores, uma atualização de cada vez.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="wrap about">
+        <div class="about-copy">
+          <h2>Feita de forma independente, pensada para jogadores.</h2>
+          <p>A Plataforma Gamer é um projeto indie em desenvolvimento. A ideia é construir uma experiência própria de comunicação para quem joga, cria grupos e gosta de estar perto da sua comunidade.</p>
+          <p>O aplicativo está em fase beta: algumas partes já podem ser utilizadas, enquanto outras continuam recebendo melhorias, testes e novos recursos.</p>
+        </div>
+        <aside class="indie-panel">
+          <strong>Um projeto em construção — com a comunidade acompanhando cada etapa.</strong>
+          <p>As versões beta ajudam a testar o aplicativo, encontrar problemas e orientar as próximas melhorias. A proposta é evoluir com transparência, sem esconder que ainda há trabalho pela frente.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="recursos">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2>Um espaço para se conectar</h2>
+          <p>Os recursos da Plataforma Gamer estão sendo desenvolvidos e aprimorados versão após versão.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3.5 7A2.5 2.5 0 0 1 6 4.5h12A2.5 2.5 0 0 1 20.5 7v10a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 17V7Z" stroke="currentColor" stroke-width="1.7"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><h3>Comunidades e mensagens</h3><p>Organize espaços para jogar junto, conversar e manter contato com outros jogadores.</p></article>
+          <article class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="13" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="m16 10 5-3v10l-5-3" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div><h3>Chamadas</h3><p>Conecte-se por voz e vídeo e compartilhe momentos durante suas sessões de jogo.</p></article>
+          <article class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 14 9l5.5 2-5.5 2-2 5.5L10 13l-5.5-2L10 9l2-5.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></div><h3>Assistente Pessoal Gamer</h3><p>Um assistente integrado para ajudar a conhecer o aplicativo e encontrar orientações.</p></article>
+          <article class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.7"/><path d="M5 20a7 7 0 0 1 14 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><h3>Perfil e identidade</h3><p>Personalize seu perfil e tenha seu próprio espaço dentro da plataforma.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="plataformas">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2>Onde você poderá jogar e conversar</h2>
+          <p>O lançamento está acontecendo por etapas. Confira o estado atual de cada plataforma.</p>
+        </div>
+        <div class="platforms">
+          <article class="platform"><span class="status available">Disponível em beta</span><strong>Windows 10 e 11</strong><p>Aplicativo para Windows 64 bits. Baixe a versão 0.2.1.</p></article>
+          <article class="platform"><span class="status soon">Em breve</span><strong>Linux</strong><p>Suporte planejado para uma próxima etapa do projeto.</p></article>
+          <article class="platform"><span class="status soon">Em breve</span><strong>Android</strong><p>Versão móvel em desenvolvimento.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap bottom-cta">
+        <h2>Faça parte do começo.</h2>
+        <p>Experimente a versão beta no Windows e acompanhe a evolução da Plataforma Gamer.</p>
+        <div class="actions">
+          <button class="btn btn-primary" id="web-entry-bottom" type="button">Entrar no app pelo site</button>
+          <a class="btn btn-secondary" href="https://github.com/KAUAN77YT/gamer-app-downloads/releases/tag/v0.2.1-beta">Ver versão 0.2.1 no GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Plataforma Gamer · Projeto indie em desenvolvimento.</span>
+      <span><a href="https://github.com/KAUAN77YT/gamer-app-downloads">GitHub oficial</a> · Versão 0.2.1 Beta</span>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="web-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <h3 id="modal-title">A versão web está em preparação</h3>
+      <p>Estamos trabalhando no acesso à Plataforma Gamer pelo navegador. Por enquanto, você já pode experimentar a versão beta para Windows 10 e 11.</p>
+      <button class="btn btn-primary" id="close-modal" type="button">Entendi</button>
+    </div>
+  </div>
+
+  <script>
+    // Quando a versão web estiver publicada, coloque o endereço dela aqui.
+    // Exemplo: const WEB_APP_URL = "https://app.seudominio.com";
+    const WEB_APP_URL = "";
+    const modal = document.getElementById("web-modal");
+    function openWebApp() {
+      if (WEB_APP_URL.trim()) {
+        window.location.href = WEB_APP_URL;
+        return;
+      }
+      modal.classList.add("open");
+      document.getElementById("close-modal").focus();
+    }
+    document.getElementById("web-entry").addEventListener("click", openWebApp);
+    document.getElementById("web-entry-bottom").addEventListener("click", openWebApp);
+    document.getElementById("close-modal").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) modal.classList.remove("open");
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") modal.classList.remove("open");
+    });
+  </script>
+</body>
+</html>

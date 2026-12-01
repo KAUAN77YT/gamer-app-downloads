@@ -1,0 +1,20 @@
+PLATAFORMA GAMER - SITE INSTITUCIONAL
+
+Arquivo principal: index.html
+
+O site é estático e não precisa de npm nem de instalação de dependências.
+
+PUBLICAÇÃO PELO GITHUB PAGES
+1. Envie o arquivo index.html para a raiz do repositório gamer-app-downloads.
+2. No GitHub, abra Settings > Pages.
+3. Em Build and deployment, escolha Deploy from a branch.
+4. Escolha a branch main e a pasta / (root), depois clique em Save.
+5. Aguarde o GitHub Pages publicar e use o endereço mostrado nessa página.
+
+BOTÃO "ENTRAR NO APP PELO SITE"
+No final de index.html, encontre:
+const WEB_APP_URL = "";
+Quando a versão web real estiver publicada, coloque o URL entre as aspas.
+Enquanto permanecer vazio, o botão informa corretamente que a versão web está em preparação.
+
+O botão de download já aponta para a Release v0.2.1-beta no GitHub.
